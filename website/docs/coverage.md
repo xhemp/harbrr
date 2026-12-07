@@ -351,7 +351,6 @@ Served through the shared engine from the vendored Jackett snapshot — all buil
 | Peeratiko | ✅ | ⬜ |
 | PeerGarden | ✅ | ⬜ |
 | Peers.FM | ✅ | ⬜ |
-| Periodical | ✅ | ⬜ |
 | Phoenix Project | ✅ | ⬜ |
 | PhoenixPT (凤凰PT) | ✅ | ⬜ |
 | PhoenixPT (凤凰PT) (API) | ✅ | ⬜ |
@@ -374,6 +373,7 @@ Served through the shared engine from the vendored Jackett snapshot — all buil
 | PTFiles | ✅ | ⬜ |
 | PThome | ✅ | ⬜ |
 | PTLGS | ✅ | ⬜ |
+| PTSBAO (API) | ✅ | ⬜ |
 | PTSBAO (烧包) | ✅ | ⬜ |
 | PTSKIT | ✅ | ⬜ |
 | PTSKIT (API) | ✅ | ⬜ |
