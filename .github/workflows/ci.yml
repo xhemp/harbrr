@@ -259,7 +259,7 @@ jobs:
       # single-writer-uid reason as the guard: even a read-mostly go command may
       # initialize cache directories.
       - name: assert the container Go satisfies go.mod
-        run: su ci -s /bin/sh -c "PATH='$PATH' HOME=/home/ci GOTOOLCHAIN=local GOFLAGS=-buildvcs=false GOMODCACHE=/home/ci/go/pkg/mod GOCACHE=/home/ci/.cache/go-build sh -c 'cd $PWD && go version && go list -m'"
+        run: su ci -s /bin/sh -c "PATH='$PATH' HOME=/home/ci GOTOOLCHAIN=auto GOFLAGS=-buildvcs=false GOMODCACHE=/home/ci/go/pkg/mod GOCACHE=/home/ci/.cache/go-build sh -c 'cd $PWD && go version && go list -m'"
       # Runs as ci (not root): its `go list` downloads modules into the shared
       # mounted cache, and only uid 1000 may ever write there (see prerequisites).
       - name: guard shard package coverage
@@ -290,7 +290,7 @@ jobs:
         run: |
           cat > /tmp/shard-test.sh <<'SCRIPT'
           set -eu
-          export HOME=/home/ci CGO_ENABLED=1 GOTOOLCHAIN=local GOFLAGS=-buildvcs=false GOMODCACHE=/home/ci/go/pkg/mod GOCACHE=/home/ci/.cache/go-build
+          export HOME=/home/ci CGO_ENABLED=1 GOTOOLCHAIN=auto GOFLAGS=-buildvcs=false GOMODCACHE=/home/ci/go/pkg/mod GOCACHE=/home/ci/.cache/go-build
           cd "$1"
           go test -race -count=1 ${{ matrix.shard.packages }}
           SCRIPT
