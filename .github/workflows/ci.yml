@@ -227,7 +227,7 @@ jobs:
             packages: $(go list ./... | grep -Ev '/internal/indexer/cardigann(/|$)|/internal/(appsync|auth|database)(/|$)|/internal/indexer/registry(/|$)|/internal/web/api(/|$)')
     env:
       CGO_ENABLED: "1"
-      GOTOOLCHAIN: local
+      GOTOOLCHAIN: auto
       # In a container job the workspace bind-mount is owned by the host runner's
       # uid, not the step's user, so git refuses it (safe.directory) and go's VCS
       # stamping dies with exit 128 on every go list/test of a main package. Tests
